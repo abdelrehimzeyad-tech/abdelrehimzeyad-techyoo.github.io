@@ -1,0 +1,150 @@
+/* reset styles so everything is cleaner */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #050506 /* black space */;
+  color: #f5f5f7;
+  line-height: 1.6 /* line spacing*/;
+}
+
+/* stage container the parallax hero */
+.stage {
+  position: relative; /* this is so child layers are positioned relative to this */
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;/*prevents blend leaks*/
+  box-shadow: 0 40px 80px rgba(0,0,0,.7);/*gradient centered in the middle*/
+  background: radial-gradient(1200px 800px at 50% 55%, #0a0a14 0%, #050506 60%, #040405 100%);/*color blends basically*/
+}
+
+
+/* hero title black holes */
+.hero-title {
+  position: absolute;/*sits above the layers*/
+  top: 50%; left: 50%;/*center point*/
+  transform: translate(-50%,-50%);
+  z-index: 1000;
+  font-weight: 600;
+  letter-spacing: .25rem;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 4vw, 3rem); /* responsive text sizing */
+  text-align: center;
+  color: #f6f7fb;
+  text-shadow: 0 2px 16px rgba(0,0,0,.7);/*some glow and shadow effects*/
+  pointer-events: none;
+}
+
+/* parallax layers */
+.layer {
+  position: absolute;/* sit on top of the stage (like layers in photoshp) */
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  will-change: transform; /* tells browser this will animate (scroll parallax) esssentially */
+}
+.layer-stars {
+  z-index: 10;/*sits at the very back*/
+  background-image:
+    /*each radial grad is a star, or a white dot*/
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.8) 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 70% 15%, rgba(255,255,255,.6) 99%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 40% 80%, rgba(255,255,255,.7) 99%, transparent 100%),
+    radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,.55) 99%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 10% 70%, rgba(255,255,255,.6) 99%, transparent 100%),
+    radial-gradient(1px 1px at 55% 55%, rgba(255,255,255,.6) 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 33% 18%, rgba(255,255,255,.65) 99%, transparent 100%),
+    radial-gradient(1px 1px at 90% 88%, rgba(255,255,255,.55) 99%, transparent 100%),
+    radial-gradient(1200px 800px at 50% 50%, rgba(0,0,0,.2) 0%, transparent 60%);
+}
+.layer-nebula {
+  z-index: 20;  /* sits above stars, the other is 10 */
+  background-image:
+    radial-gradient(800px 600px at 65% 40%, rgba(74,52,164,.25), transparent 60%),
+    radial-gradient(700px 500px at 35% 60%, rgba(14,175,184,.18), transparent 65%),
+    radial-gradient(600px 500px at 50% 55%, rgba(120,20,160,.15), transparent 60%);
+  mix-blend-mode: screen;/*glow nicely over the stars*/
+  opacity: .9;/*a little bit see through*/
+}
+
+.layer-ring {
+  z-index: 40;
+  background-image:
+    radial-gradient(closest-side, transparent 55%, rgba(0,0,0,.9) 56% 100%),/*black center*/
+    conic-gradient(from 0deg at 50% 52%, 
+      rgba(255,200,80,.12), rgba(255,140,40,.25), rgba(255,240,160,.18),
+      rgba(255,140,40,.28), rgba(255,200,80,.14), rgba(255,140,40,.22), rgba(255,200,80,.12));
+  background-blend-mode: screen, normal;/*cool glow blend*/
+  mask-image: radial-gradient(closest-side, /* mask image cuts it in the  middle to make it look like a ring*/transparent 44%, black 56%);
+  opacity: .9;
+}
+/*black hole*/
+.layer-hole {
+  z-index: 60;
+  background-image:
+    radial-gradient(circle at 50% 52%, rgba(255,220,140,.18) 0 22%, transparent 22%),
+    radial-gradient(circle at 50% 52%, rgba(255,220,140,.12) 0 30%, transparent 30%),
+    radial-gradient(closest-side, black 40%, rgba(0,0,0,.98) 55%, transparent 56%),
+    radial-gradient(closest-side, #000 0%, #000 45%, transparent 46%);
+  background-blend-mode: screen, screen, normal, normal;
+}
+/*black circle in the middle*/
+.inner-circle {
+  position: absolute;
+  top: 50%; 
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  width: 300px;  /* adjussts the size */
+  height: 300px;
+  background: black;
+  border-radius: 50%; /* this makes it a circle */
+  z-index: 70; /* above the hole but below text */
+}
+
+/* debris or the rocks*/
+.debris {
+  position: absolute;
+  z-index: 80; /*sits avove the layers*/
+  width: var(--w,90px);
+  height: var(--h,90px); /*custom width and height*/
+  object-fit: contain;//*image ratio*/
+  opacity: .85;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.6));
+  will-change: transform;/*animation*/
+}
+
+/* some custom positions and sizes of each rock */
+.d1 { --w:100px; --h:100px; left: 12%; top: 60%; }
+.d2 { --w:120px; --h:120px; left: 25%; top: 30%; }
+.d3 { --w:80px; --h:80px; left: 70%; top: 40%; }
+.d4 { --w:90px; --h:90px; left: 50%; top: 70%; }
+
+/* extra rocks falling down */
+.d5 { --w:80px; --h:80px; left: 20%; top: 120%; }
+.d6 { --w:100px; --h:100px; left: 70%; top: 140%; }
+.d7 { --w:60px; --h:60px; left: 40%; top: 160%; }
+.d8 { --w:110px; --h:110px; left: 55%; top: 180%; }
+
+/* the scrollable text used */
+.content {
+  min-height: 200vh; /*enough to scroll*/
+  background: #0a0a0f; /*dark backgroud*/
+  padding: 6rem 2rem; /*spacin*/
+}
+.inner {
+  max-width: 700px;
+  margin: auto;
+  font-size: 1.1rem;
+  color: #d1d2db;
+}
+.inner h2 {
+  font-size: 1.4rem;
+  margin-top: 2.5rem;
+  margin-bottom: .5rem;
+  color: #f5f5f7;
+}
+/*space between the paragraphs*/
+.inner p + p { margin-top: 1rem; }

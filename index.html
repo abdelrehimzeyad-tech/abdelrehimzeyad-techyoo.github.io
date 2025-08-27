@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black Hole Parallax</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+<!-- the container that holds the black hole parallax scene, hero title is the main heading i used to center in the middle of the hero-->
+<div class="stage">
+  <h1 class="hero-title">Black Holes</h1>
+
+  <!--parallax layers stacked on top of each other -->
+  <div class="layer layer-stars"></div><!--
+furthest stars, the tiny ones-->
+  <div class="layer layer-nebula"></div> <!--the glow or haze on the yellow color-->
+  <div class="layer layer-ring"></div><!--
+light ring-->
+  <div class="layer layer-hole"></div><!--
+the glow to make it look like the event horizon-->
+  <div class="inner-circle"></div>
+  <!-- the debris or rocks around, images i found on the internet (hero area), each d1,d2 size and positions are controlled by css -->
+  <img src="https://i.imgur.com/yIbmDYw.png" alt="debris" class="debris d1" />
+  <img src="https://i.imgur.com/MZutMpv.png" alt="debris" class="debris d2" />
+  <img src="https://i.imgur.com/AZumOFI.png" alt="debris" class="debris d3" />
+  <img src="https://i.imgur.com/yIbmDYw.png" alt="debris" class="debris d4" />
+</div>
+
+<!--section you scroll down into the hero ,content basicaaly -->
+<div class="content">
+  <div class="inner"><!--wraps text-->
+    <h2>Stellar Black Holes</h2>
+    <p>Formed when massive stars collapse under their own gravity, these black holes are usually only a few times the mass of the Sun. They are the most common type we know of.</p>
+
+    <h2>Intermediate Black Holes</h2>
+    <p>Heavier than stellar black holes but lighter than supermassive ones, intermediate black holes are thought to hide in star clusters or dwarf galaxies. Evidence for them is growing.</p>
+
+    <h2>Supermassive Black Holes</h2>
+    <p>At the center of nearly every large galaxy lies a supermassive black hole, millions or even billions of times the mass of our Sun. Our own Milky Way hosts Sagittarius A* at its core.</p>
+
+    <h2>Ultramassive Black Holes</h2>
+    <p>The giants of the cosmos. Some are more than 30 billion solar masses — devouring stars, gas, and even smaller black holes with ease. These are among the largest single objects known to science.</p>
+  </div>
+
+  <!-- extra debris down the page , more debris from the internet-->
+  <img src="https://i.imgur.com/MZutMpv.png" alt="debris" class="debris d5" />
+  <img src="https://i.imgur.com/AZumOFI.png" alt="debris" class="debris d6" />
+  <img src="https://i.imgur.com/yIbmDYw.png" alt="debris" class="debris d7" />
+  <img src="https://i.imgur.com/MZutMpv.png" alt="debris" class="debris d8" />
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
